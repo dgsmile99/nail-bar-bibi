@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nail bar Bibi — Луксозен салон за маникюр и педикюр в центъра на София. 15+ г. опит, гел лак, изграждане, декорации. Ул. Любен Каравелов 38. Запишете час в Studio24.">
+<meta property="og:title" content="Nail bar Bibi — Нокти с душа | Централна София">
+<meta name="theme-color" content="#FFF5F5">
+<title>Nail bar Bibi — Нокти с душа | Централна София</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300&family=Italiana&display=swap" rel="stylesheet">
+<style>
+/* ══ TOKENS — Candy Luxe ══════════════════════════
+   Rose Petal · Bubblegum · Cream Silk · Warm Blush
+══════════════════════════════════════════════════ */
+:root{
+  --cream:     #FFF5F5;
+  --cream2:    #FFF0EE;
+  --cream3:    #FAE8E4;
+  --pearl:     #F8F2EF;
+  --petal:     #F5DADA;
+  --petal2:    #F0CECE;
+  --blush:     #E8A8A8;
+  --blush2:    #DC9090;
+  --candy:     #E07878;
+  --candy2:    #C85858;
+  --rose:      #B84848;
+  --berry:     #8C2E2E;
+  --warm:      #6A2828;
+  --nude:      #D4A898;
+  --nude2:     #C89888;
+  --mauve:     #9E6868;
+  --sand:      #E8D0C8;
+  --gold:      #D4A878;
+  --gold2:     #E8C498;
+  --gold3:     #F8E4C4;
+  --text:      #3A2020;
+  --body:      #5A3838;
+  --soft:      #8A6060;
+  --pale:      #B89898;
+  --white:     #FFFFFF;
+  --border:    rgba(220,144,144,0.18);
+  --border2:   rgba(184,72,72,0.12);
+  --glass:     rgba(255,245,245,0.88);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--cream);color:var(--body);font-family:'Plus Jakarta Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+
+/* ══ CURSOR ══ */
+.co{width:26px;height:26px;border:1.5px solid var(--blush);border-radius:50%;position:fixed;top:0;left:0;z-index:99999;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s,border-color .3s;opacity:.55;mix-blend-mode:multiply}
+.ci{width:4px;height:4px;background:var(--candy);border-radius:50%;position:fixed;top:0;left:0;z-index:100000;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+body:has(a:hover) .co,body:has(button:hover) .co,body:has(.hv:hover) .co{width:48px;height:48px;background:rgba(224,120,120,.08);border-color:var(--candy)}
+@media(pointer:coarse){.co,.ci{display:none}body{cursor:auto}}
+
+/* ══ LOADER ══ */
+#ld{position:fixed;inset:0;z-index:9999;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.2s ease,visibility 1.2s}
+#ld.out{opacity:0;visibility:hidden}
+/* Flower petal animation */
+.ld-flower{position:relative;width:64px;height:64px;margin-bottom:1.8rem}
+.ld-petal{position:absolute;width:26px;height:38px;background:linear-gradient(to bottom,var(--petal),var(--blush));border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;transform-origin:bottom center;opacity:.7}
+.ld-petal:nth-child(1){top:0;left:50%;margin-left:-13px;animation:lpSpin1 2.4s ease-in-out infinite}
+.ld-petal:nth-child(2){top:50%;right:0;transform:rotate(90deg);animation:lpSpin2 2.4s ease-in-out .3s infinite}
+.ld-petal:nth-child(3){bottom:0;left:50%;margin-left:-13px;transform:rotate(180deg);animation:lpSpin1 2.4s ease-in-out .6s infinite}
+.ld-petal:nth-child(4){top:50%;left:0;transform:rotate(270deg);animation:lpSpin2 2.4s ease-in-out .9s infinite}
+.ld-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:14px;height:14px;background:var(--candy);border-radius:50%}
+@keyframes lpSpin1{0%,100%{transform:scaleY(1) rotate(0deg);opacity:.7}50%{transform:scaleY(1.2) rotate(0deg);opacity:1}}
+@keyframes lpSpin2{0%,100%{transform:rotate(90deg) scaleY(1);opacity:.7}50%{transform:rotate(90deg) scaleY(1.2);opacity:1}}
+.ld-logo-text{font-family:'Italiana',sans-serif;font-size:2.2rem;color:var(--text);letter-spacing:.18em;text-transform:uppercase;opacity:0;animation:ldU .7s ease .4s forwards}
+.ld-sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:.52rem;letter-spacing:.55em;text-transform:uppercase;color:var(--nude2);margin-top:.4rem;opacity:0;animation:ldU .6s ease .88s forwards;font-weight:500}
+.ld-bar-w{width:130px;height:1px;background:var(--petal);margin-top:1.8rem;overflow:hidden}
+.ld-bar{height:1px;background:linear-gradient(90deg,var(--candy),var(--gold));width:0;animation:ldB 1.7s ease .5s forwards}
+@keyframes ldB{to{width:100%}}
+@keyframes ldU{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ══ NAV ══ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.6rem 5vw;display:flex;align-items:center;justify-content:space-between;transition:all .5s cubic-bezier(.16,1,.3,1)}
+#nav.sc{background:rgba(255,245,245,.95);backdrop-filter:blur(22px) saturate(1.5);border-bottom:1px solid var(--border);padding:.9rem 5vw;box-shadow:0 2px 20px rgba(184,72,72,.05)}
+.nav-logo{font-family:'Italiana',sans-serif;font-size:1.5rem;color:var(--text);text-decoration:none;letter-spacing:.12em;text-transform:uppercase;line-height:1;display:flex;flex-direction:column}
+.nav-logo-sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:.4rem;letter-spacing:.45em;text-transform:uppercase;color:var(--blush2);font-weight:500;margin-top:.1rem}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-family:'Plus Jakarta Sans',sans-serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--body);text-decoration:none;font-weight:400;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:50%;right:50%;height:1.5px;background:var(--candy);border-radius:2px;transition:left .3s,right .3s}
+.nav-links a:hover{color:var(--candy)}
+.nav-links a:hover::after{left:0;right:0}
+.nav-s24{background:var(--candy)!important;color:var(--cream)!important;padding:.5rem 1.3rem!important;font-weight:600!important}
+.nav-s24::after{display:none!important}
+.nav-s24:hover{background:var(--rose)!important}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:none}
+.hbg span{width:22px;height:1.5px;background:var(--text);display:block;border-radius:2px;transition:all .3s}
+.mob{display:none;position:fixed;inset:0;z-index:998;background:rgba(255,245,245,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:2.2rem}
+.mob.on{display:flex}
+.mob a{font-family:'Italiana',sans-serif;font-size:2.5rem;color:var(--text);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;opacity:0;animation:ldU .4s ease forwards;transition:color .2s}
+.mob a:hover{color:var(--candy)}
+.mob-x{position:absolute;top:1.8rem;right:5vw;background:none;border:none;color:var(--candy);font-size:1.3rem;cursor:none;font-family:'Italiana',sans-serif}
+
+/* ══ HERO — full editorial with large type ══ */
+#hero{min-height:100vh;position:relative;overflow:hidden;background:var(--cream)}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1600&q=90&auto=format&fit=crop') center/cover no-repeat;filter:saturate(.72) brightness(.92);transform:scale(1.06);transition:transform 8s cubic-bezier(.25,.46,.45,.94)}
+#hero.loaded .hero-bg{transform:scale(1)}
+/* Right-heavy silk overlay */
+.hero-ov{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,245,245,.99) 0%,rgba(255,245,245,.95) 42%,rgba(255,240,240,.6) 68%,rgba(255,240,240,.08) 100%)}
+/* Top decorative arc */
+.hero-arc{position:absolute;top:-120px;left:-120px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(245,218,218,.4) 0%,transparent 70%);pointer-events:none}
+.hero-body{position:relative;z-index:3;padding:7rem 5vw 5rem;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero-eyebrow{font-family:'Plus Jakarta Sans',sans-serif;font-size:.52rem;letter-spacing:.55em;text-transform:uppercase;color:var(--candy);margin-bottom:1.4rem;display:flex;align-items:center;gap:.8rem;font-weight:600;opacity:0;animation:ldU .7s ease 2.4s forwards}
+.hero-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--gold);border-radius:2px}
+/* Giant headline */
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(4rem,10vw,11rem);font-weight:900;line-height:.86;color:var(--text);letter-spacing:-.03em;max-width:700px;opacity:0;animation:ldU .9s cubic-bezier(.16,1,.3,1) 2.55s forwards}
+.hero-h1 .candy{color:var(--candy)}
+.hero-h1 .italic{font-style:italic;font-weight:700}
+/* Sub row */
+.hero-sub-row{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-top:2.5rem;opacity:0;animation:ldU .7s ease 2.9s forwards;max-width:700px}
+.hero-desc{font-size:.88rem;color:var(--body);line-height:2.1;font-weight:300;max-width:400px}
+.hero-btn-stack{display:flex;flex-direction:column;gap:.6rem;flex-shrink:0}
+.btn-candy{display:inline-block;background:var(--candy);color:var(--cream);padding:.88rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;text-decoration:none;cursor:none;border:none;border-radius:30px;transition:all .35s ease;box-shadow:0 6px 24px rgba(200,88,88,.28);white-space:nowrap}
+.btn-candy:hover{background:var(--rose);transform:translateY(-2px);box-shadow:0 10px 32px rgba(184,72,72,.35)}
+.btn-outline-candy{display:inline-block;background:transparent;color:var(--candy);padding:.88rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;text-decoration:none;cursor:none;border:1.5px solid var(--petal2);border-radius:30px;transition:all .35s ease;white-space:nowrap}
+.btn-outline-candy:hover{background:var(--petal);border-color:var(--blush);color:var(--rose);transform:translateY(-2px)}
+/* Hero bottom strip floating */
+.hero-strip{opacity:0;animation:ldU .6s ease 3.3s forwards;display:flex;gap:3rem;margin-top:2.8rem;padding-top:2rem;border-top:1px solid var(--border)}
+.hs-item{display:flex;flex-direction:column;gap:.15rem}
+.hs-n{font-family:'Playfair Display',serif;font-size:1.8rem;font-style:italic;font-weight:700;color:var(--candy);line-height:1}
+.hs-l{font-family:'Plus Jakarta Sans',sans-serif;font-size:.47rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+/* Rating badge */
+.hero-badge{position:absolute;bottom:3rem;right:5vw;background:var(--glass);backdrop-filter:blur(18px);border:1.5px solid var(--border);padding:1.4rem 1.8rem;border-radius:16px;box-shadow:0 8px 32px rgba(184,72,72,.08);z-index:4;opacity:0;animation:ldU .8s ease 3.6s forwards}
+.hb-top{font-size:1.3rem;margin-bottom:.2rem}
+.hb-score{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--candy);line-height:1;font-style:italic}
+.hb-count{font-family:'Plus Jakarta Sans',sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:.15rem}
+.hb-src{font-family:'Plus Jakarta Sans',sans-serif;font-size:.48rem;letter-spacing:.28em;text-transform:uppercase;color:var(--candy);margin-top:.3rem;font-weight:600}
+
+/* ══ TICKER ══ */
+.ticker{background:linear-gradient(90deg,var(--candy),var(--blush),var(--candy));padding:.65rem 0;overflow:hidden;white-space:nowrap}
+.tk-t{display:inline-block;animation:tkS 28s linear infinite}
+.tk-t span{font-family:'Plus Jakarta Sans',sans-serif;font-size:.54rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,245,245,.85);margin:0 2rem;font-weight:500}
+.tk-d{color:rgba(255,245,245,.5);font-size:.38rem;vertical-align:middle}
+@keyframes tkS{to{transform:translateX(-50%)}}
+
+/* ══ ABOUT — full-bleed editorial ══ */
+#about{background:var(--cream);padding:0;overflow:hidden}
+.about-strip{display:grid;grid-template-columns:1fr 1.2fr}
+.about-img-panel{position:relative;overflow:hidden;min-height:600px;background:var(--petal)}
+.about-img-panel img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:saturate(.82) brightness(.95);transition:transform 7s ease}
+#about:hover .about-img-panel img{transform:scale(1.04)}
+/* Decorative overlay on image */
+.about-img-ov{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,245,245,.12) 0%,rgba(224,120,120,.1) 100%)}
+/* Floating card on image */
+.about-float{position:absolute;top:3rem;right:-2rem;background:var(--cream);padding:1.6rem 2rem;border-radius:12px;box-shadow:0 12px 48px rgba(184,72,72,.12);max-width:240px;z-index:2;border:1px solid var(--border)}
+.af-icon{font-size:1.5rem;margin-bottom:.5rem}
+.af-text{font-family:'Playfair Display',serif;font-style:italic;font-size:.96rem;color:var(--text);line-height:1.5;font-weight:600}
+.af-note{font-family:'Plus Jakarta Sans',sans-serif;font-size:.56rem;color:var(--soft);margin-top:.35rem;letter-spacing:.08em}
+.about-panel{padding:6rem 5vw;display:flex;flex-direction:column;justify-content:center;position:relative}
+/* Big italic letter behind */
+.about-panel::before{content:'B';position:absolute;right:-1rem;bottom:-2rem;font-family:'Italiana',sans-serif;font-size:22vw;color:rgba(224,120,120,.05);line-height:1;pointer-events:none;letter-spacing:-.05em}
+.about-panel > *{position:relative;z-index:1}
+.about-body{font-size:.88rem;color:var(--body);line-height:2.1;margin-bottom:1.2rem;font-weight:300}
+.about-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:2rem 0 2.5rem}
+.ak{background:var(--cream);padding:1.4rem .8rem;text-align:center;transition:background .3s}
+.ak:hover{background:var(--cream3)}
+.ak-n{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--candy);line-height:1;font-style:italic}
+.ak-l{font-family:'Plus Jakarta Sans',sans-serif;font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:.28rem}
+/* Team pill */
+.team-note{display:inline-flex;align-items:center;gap:.6rem;background:var(--petal);padding:.4rem .9rem;border-radius:20px;font-size:.72rem;color:var(--berry);font-weight:500;margin-top:.5rem}
+
+/* ══ SECTION COMMONS ══ */
+.lbl{font-family:'Plus Jakarta Sans',sans-serif;font-size:.5rem;letter-spacing:.52em;text-transform:uppercase;color:var(--blush2);margin-bottom:.75rem;display:flex;align-items:center;gap:.7rem;font-weight:600}
+.lbl::before{content:'';width:14px;height:1.5px;background:var(--gold);border-radius:2px}
+.sh{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.8vw,4.5rem);font-weight:800;line-height:.95;color:var(--text);letter-spacing:-.01em}
+.sh em{font-style:italic;color:var(--candy);display:block}
+.sh-lt{color:var(--cream)}
+.sh-lt em{color:var(--petal)}
+.rule{width:28px;height:1.5px;background:linear-gradient(90deg,var(--blush2),transparent);border-radius:2px;margin:1.2rem 0 1.8rem}
+.rule.c{margin:1.2rem auto 1.8rem}
+.bp{font-size:.87rem;color:var(--body);line-height:2.1;margin-bottom:1.2rem;font-weight:300}
+
+/* ══ MANICURE — bento cards ══ */
+#mani{background:var(--cream2);padding:9rem 5vw;position:relative;overflow:hidden}
+#mani::before{content:'';position:absolute;bottom:0;right:0;width:40%;height:40%;background:radial-gradient(circle at 100% 100%,rgba(245,218,218,.4),transparent 70%);pointer-events:none}
+.bento-top{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:5rem}
+.bento-intro{font-size:.87rem;color:var(--body);line-height:2.1;font-weight:300}
+.bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:.8rem}
+.bc{background:var(--cream);padding:2.4rem 2rem;border-radius:8px;cursor:none;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;border:1.5px solid transparent}
+.bc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--candy),var(--gold));border-radius:8px 8px 0 0;transform:scaleX(0);transition:transform .4s ease;transform-origin:left}
+.bc:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(184,72,72,.1);border-color:var(--border)}
+.bc:hover::before{transform:scaleX(1)}
+.bc.tall{grid-row:span 2;display:flex;flex-direction:column}
+.bc.tall .bc-vis{height:180px;margin:-2.4rem -2rem 1.5rem;overflow:hidden;border-radius:8px 8px 0 0}
+.bc.tall .bc-vis img{width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:transform .5s ease,filter .4s;display:block}
+.bc.tall:hover .bc-vis img{transform:scale(1.05);filter:saturate(.95)}
+.bc-num{font-family:'Playfair Display',serif;font-style:italic;font-size:2.5rem;font-weight:400;color:rgba(224,120,120,.15);line-height:1;margin-bottom:.4rem}
+.bc-icon{font-size:1.2rem;margin-bottom:.6rem}
+.bc-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.5rem;line-height:1.2}
+.bc-desc{font-size:.74rem;color:var(--soft);line-height:1.9;margin-bottom:auto;font-weight:300}
+.bc-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:.9rem;margin-top:1.4rem}
+.bc-price{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--candy);font-style:italic}
+.bc-time{font-family:'Plus Jakarta Sans',sans-serif;font-size:.45rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pale)}
+
+/* ══ PEDICURE — split image + list ══ */
+#pedi{background:var(--cream);padding:0;overflow:hidden}
+.pedi-wrap{display:grid;grid-template-columns:1fr 1fr}
+.pedi-vis{position:relative;overflow:hidden;background:var(--petal);min-height:520px}
+.pedi-vis img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8) brightness(.95);transition:transform .6s ease}
+.pedi-vis:hover img{transform:scale(1.04)}
+.pedi-vis-ov{position:absolute;inset:0;background:linear-gradient(to right,transparent 55%,var(--cream))}
+/* Watermark on image */
+.pedi-wm{position:absolute;bottom:-1rem;left:1rem;font-family:'Italiana',sans-serif;font-size:12vw;color:rgba(255,255,255,.1);pointer-events:none;line-height:1}
+.pedi-panel{padding:5rem 4rem 5rem 3rem;display:flex;flex-direction:column;justify-content:center}
+.pedi-list{margin:1.8rem 0 2.5rem}
+.pi{display:flex;justify-content:space-between;align-items:flex-start;padding:.88rem 0;border-bottom:1px solid var(--border);transition:padding-left .3s,border-color .3s;cursor:none}
+.pi:hover{padding-left:.65rem;border-color:rgba(224,120,120,.4)}
+.pi-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:.92rem;font-weight:500;color:var(--text)}
+.pi-name small{display:block;font-size:.68rem;font-weight:300;color:var(--soft);margin-top:.1rem}
+.pi-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--candy);font-style:italic;white-space:nowrap;margin-left:1rem}
+
+/* ══ GALLERY ══ */
+#gallery{background:var(--cream3);padding:9rem 5vw}
+.gal-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;flex-wrap:wrap;gap:1.5rem}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:260px 200px;gap:6px}
+.gal-grid .g0{grid-row:span 2}
+.gal-grid .g3{grid-column:span 2}
+.gc{overflow:hidden;position:relative;background:var(--petal);cursor:none;border-radius:2px}
+.gc img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.76) brightness(.96);transition:transform .7s cubic-bezier(.25,.46,.45,.94),filter .4s}
+.gc:hover img{transform:scale(1.08);filter:saturate(1)}
+.gc-ov{position:absolute;inset:0;background:linear-gradient(160deg,transparent 50%,rgba(58,32,32,.48));opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:.9rem 1.1rem}
+.gc:hover .gc-ov{opacity:1}
+.gc-tag{font-family:'Plus Jakarta Sans',sans-serif;font-size:.45rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,245,245,.9);border:1px solid rgba(255,200,180,.4);padding:.2rem .55rem;border-radius:10px}
+
+/* ══ PRICES ══ */
+#prices{background:var(--cream2);display:grid;grid-template-columns:1fr 1fr;padding:0}
+.prices-l{padding:8rem 5vw;background:var(--text);position:relative;overflow:hidden}
+.prices-l::before{content:'';position:absolute;bottom:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(224,120,120,.12),transparent 70%);pointer-events:none}
+.prices-r{padding:8rem 5vw;background:var(--cream3)}
+.pg{margin-bottom:2.5rem}
+.pg-h{font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text);margin-bottom:.85rem;padding-bottom:.75rem;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:.5rem}
+.pg-h::before{content:'';width:8px;height:1.5px;background:var(--candy);flex-shrink:0;border-radius:2px}
+.pr{display:flex;justify-content:space-between;align-items:baseline;padding:.62rem 0;border-bottom:1px solid rgba(224,120,120,.1);transition:padding-left .25s}
+.pr:hover{padding-left:.5rem}
+.pn{font-size:.82rem;color:var(--body);font-weight:300}
+.pn small{display:block;font-size:.68rem;color:var(--pale)}
+.prc{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--candy);font-style:italic;margin-left:1rem;white-space:nowrap}
+.promo-box{background:rgba(224,120,120,.1);border:1px solid rgba(224,120,120,.2);padding:2.2rem;margin-top:2rem;border-radius:8px}
+.promo-box h4{font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;font-weight:700;color:rgba(255,245,245,.92);margin-bottom:.4rem}
+.promo-box p{font-size:.78rem;color:rgba(255,245,245,.58);line-height:1.9;margin-bottom:1.2rem;font-weight:300}
+.promo-price{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;font-style:italic;color:var(--gold2);margin:.5rem 0 1.2rem}
+.p-note{font-size:.64rem;color:rgba(212,168,120,.4);margin-top:1.8rem;line-height:1.9;font-style:italic}
+/* Studio24 big CTA */
+.s24-big{display:flex;align-items:center;justify-content:center;gap:.7rem;background:var(--candy);padding:1rem;border-radius:8px;margin-top:.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;font-weight:700;color:var(--cream);text-decoration:none;cursor:none;transition:all .3s}
+.s24-big:hover{background:var(--rose);box-shadow:0 8px 28px rgba(184,72,72,.28);transform:translateY(-1px)}
+
+/* ══ REVIEWS ══ */
+#reviews{background:var(--cream);padding:9rem 5vw;overflow:hidden}
+.rev-hdr{text-align:center;margin-bottom:5rem}
+.rev-reel{overflow:hidden;margin:0 -5vw;position:relative}
+.rev-reel::before,.rev-reel::after{content:'';position:absolute;top:0;bottom:0;width:10vw;z-index:2;pointer-events:none}
+.rev-reel::before{left:0;background:linear-gradient(to right,var(--cream),transparent)}
+.rev-reel::after{right:0;background:linear-gradient(to left,var(--cream),transparent)}
+.rev-track{display:flex;gap:1.5rem;padding:.5rem 5vw 1.5rem;animation:rvS 52s linear infinite;width:max-content}
+.rev-track:hover{animation-play-state:paused}
+@keyframes rvS{to{transform:translateX(-50%)}}
+.rc{width:330px;flex-shrink:0;background:var(--cream2);border:1.5px solid var(--border);padding:2.2rem;cursor:none;transition:box-shadow .3s;border-radius:12px;position:relative}
+.rc:hover{box-shadow:0 8px 30px rgba(184,72,72,.09)}
+.rc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--candy),var(--gold));border-radius:12px 12px 0 0}
+.rc-stars{font-size:.66rem;letter-spacing:.06em;margin-bottom:1rem}
+.rc-q{position:absolute;top:1.4rem;right:1.4rem;font-family:'Playfair Display',serif;font-style:italic;font-size:4.5rem;color:rgba(224,120,120,.1);line-height:1}
+.rc-text{font-family:'Playfair Display',serif;font-style:italic;font-size:.9rem;line-height:1.88;color:var(--body);margin-bottom:1.3rem;font-weight:400}
+.rc-auth strong{font-family:'Plus Jakarta Sans',sans-serif;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text);font-weight:700;display:block}
+.rc-auth .rc-tag{font-size:.6rem;color:var(--soft)}
+
+/* ══ SOCIAL / INSTAGRAM ══ */
+#social{background:var(--cream2);padding:7rem 5vw;text-align:center}
+.ig-hdl{font-family:'Italiana',sans-serif;font-size:1.3rem;color:var(--text);margin:2rem auto;display:inline-flex;align-items:center;gap:.5rem;letter-spacing:.12em;text-transform:uppercase}
+.ig-at{color:var(--candy)}
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ig-c{aspect-ratio:1;overflow:hidden;position:relative;cursor:none;background:var(--petal);border-radius:2px}
+.ig-c img{width:100%;height:100%;object-fit:cover;filter:saturate(.72);display:block;transition:transform .5s,filter .35s}
+.ig-c:hover img{transform:scale(1.08);filter:saturate(1.05)}
+.ig-ov{position:absolute;inset:0;background:rgba(58,32,32,0);display:flex;align-items:center;justify-content:center;color:rgba(255,245,245,.9);font-size:1rem;transition:background .3s}
+.ig-c:hover .ig-ov{background:rgba(58,32,32,.42)}
+
+/* ══ STUDIO24 BOOKING ══ */
+#studio24{background:var(--candy);padding:8rem 5vw;text-align:center;position:relative;overflow:hidden}
+#studio24::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.12) 0%,transparent 60%);pointer-events:none}
+.s24-content{position:relative;z-index:2}
+.s24-badge{display:inline-block;background:rgba(255,245,245,.15);border:1px solid rgba(255,245,245,.3);padding:.3rem .9rem;border-radius:20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.5rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,245,245,.85);font-weight:500;margin-bottom:1.5rem}
+.s24-h{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,4.5rem);font-weight:800;color:var(--cream);line-height:.95;margin-bottom:1.2rem;font-style:italic}
+.s24-sub{font-size:.88rem;color:rgba(255,245,245,.75);line-height:2;max-width:520px;margin:0 auto 2.8rem;font-weight:300}
+.s24-main-btn{display:inline-block;background:var(--cream);color:var(--candy);padding:1.1rem 3rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;text-decoration:none;cursor:none;border-radius:30px;transition:all .35s ease;box-shadow:0 8px 30px rgba(58,32,32,.2)}
+.s24-main-btn:hover{background:var(--text);color:var(--gold2);transform:translateY(-3px);box-shadow:0 14px 40px rgba(58,32,32,.3)}
+.s24-note{font-size:.58rem;color:rgba(255,245,245,.55);margin-top:.9rem;letter-spacing:.1em}
+
+/* ══ CONTACT + MAP ══ */
+#contact{display:grid;grid-template-columns:1fr 1fr}
+.c-aside{background:var(--cream3);padding:7rem 5vw;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.c-aside::before{content:'';position:absolute;bottom:-40px;left:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,218,218,.5),transparent 70%);pointer-events:none}
+.c-items{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.c-row{display:flex;gap:1.1rem;align-items:flex-start}
+.c-ico{width:40px;height:40px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;background:var(--cream);border-radius:10px;transition:all .3s}
+.c-row:hover .c-ico{border-color:var(--blush2);background:var(--petal)}
+.c-txt strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:.46rem;letter-spacing:.38em;text-transform:uppercase;color:var(--blush2);margin-bottom:.22rem;font-weight:700}
+.c-txt a,.c-txt span{color:var(--body);font-size:.9rem;text-decoration:none;font-weight:300;transition:color .2s}
+.c-txt a:hover{color:var(--candy)}
+.hrs{margin-top:2.5rem;border-top:1px solid var(--border);padding-top:2rem}
+.hrs-l{font-family:'Plus Jakarta Sans',sans-serif;font-size:.46rem;letter-spacing:.4em;text-transform:uppercase;color:var(--blush2);margin-bottom:1rem;font-weight:700}
+.h-r{display:flex;justify-content:space-between;padding:.48rem 0;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--body)}
+.h-ll{color:var(--pale);font-size:.72rem}
+.c-map{min-height:500px}
+.c-map iframe{width:100%;height:100%;border:none;display:block;filter:saturate(.62) contrast(1.05) sepia(.06)}
+
+/* ══ FOOTER ══ */
+footer{background:var(--text);padding:5rem 5vw 2.5rem;border-top:1px solid rgba(224,120,120,.1)}
+.ft-g{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3.5rem;border-bottom:1px solid rgba(224,120,120,.08);margin-bottom:2rem}
+.ft-logo{font-family:'Italiana',sans-serif;font-size:1.7rem;color:rgba(255,245,245,.88);letter-spacing:.12em;text-transform:uppercase}
+.ft-logo-s{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:.4rem;letter-spacing:.5em;text-transform:uppercase;color:var(--candy);margin-top:.2rem;font-weight:400}
+.ft-slogan{font-family:'Playfair Display',serif;font-style:italic;font-size:.82rem;color:rgba(255,245,245,.42);margin:1rem 0 1.5rem;line-height:1.8;max-width:210px;font-weight:400}
+.ft-soc{display:flex;gap:.5rem}
+.ft-soc a{width:30px;height:30px;border:1px solid rgba(224,120,120,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,245,245,.38);font-size:.7rem;text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;border-radius:8px;transition:all .3s}
+.ft-soc a:hover{border-color:var(--candy);color:var(--candy)}
+.ft-col-h{font-family:'Plus Jakarta Sans',sans-serif;font-size:.46rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(224,120,120,.38);margin-bottom:1.2rem}
+.ft-col ul{list-style:none}
+.ft-col ul li{margin-bottom:.52rem}
+.ft-col ul li a{color:rgba(255,245,245,.38);font-size:.8rem;text-decoration:none;transition:color .2s;font-weight:300}
+.ft-col ul li a:hover{color:var(--candy)}
+.ft-btm{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.62rem;color:rgba(255,245,245,.2)}
+.ft-links{display:flex;gap:1.8rem}
+.ft-links a{color:rgba(255,245,245,.2);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--candy)}
+
+/* ══ FLOATING ══ */
+.fab-book{position:fixed;bottom:2rem;right:2rem;z-index:500;background:var(--candy);color:var(--cream);padding:.82rem 1.55rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700;text-decoration:none;cursor:none;border-radius:30px;box-shadow:0 6px 24px rgba(200,88,88,.32);opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s,background .3s,box-shadow .3s}
+.fab-book.on{opacity:1;transform:translateY(0)}
+.fab-book:hover{background:var(--rose);transform:translateY(-2px)!important;box-shadow:0 10px 34px rgba(184,72,72,.4)}
+.fab-call{position:fixed;bottom:2rem;left:2rem;z-index:500;width:46px;height:46px;background:var(--cream);color:var(--candy);display:flex;align-items:center;justify-content:center;font-size:.95rem;text-decoration:none;cursor:none;border:1.5px solid var(--border);border-radius:50%;box-shadow:0 4px 16px rgba(184,72,72,.1);opacity:0;transform:translateY(14px);transition:opacity .4s ease .1s,transform .4s ease .1s}
+.fab-call.on{opacity:1;transform:translateY(0)}
+.fab-call:hover{background:var(--candy);color:var(--cream);transform:translateY(-2px)!important}
+
+/* ══ REVEALS ══ */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rv.v{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+.rvl{opacity:0;transform:translateX(-22px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rvl.v{opacity:1;transform:none}
+.rvr{opacity:0;transform:translateX(22px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rvr.v{opacity:1;transform:none}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1100px){
+  .about-strip{grid-template-columns:1fr}
+  .about-img-panel{height:400px}
+  .about-float{display:none}
+  .bento-top{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}
+  .bc.tall{grid-row:span 1;display:block}
+  .bc.tall .bc-vis{height:160px}
+  .pedi-wrap{grid-template-columns:1fr}
+  .pedi-vis{height:360px}
+  .pedi-vis-ov{background:linear-gradient(to bottom,transparent 55%,var(--cream))}
+  .pedi-panel{padding:4rem 5vw}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+  .gal-grid .g0{grid-row:span 2}
+  .gal-grid .g3{grid-column:span 2}
+  #prices{grid-template-columns:1fr}
+  .prices-l{padding:6rem 5vw}
+  .prices-r{padding:6rem 5vw}
+  #contact{grid-template-columns:1fr}
+  .c-map{min-height:340px}
+  .ig-grid{grid-template-columns:repeat(3,1fr)}
+  .ft-g{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .nav-links{display:none}
+  .hbg{display:flex}
+  .hero-badge{display:none}
+}
+@media(max-width:768px){
+  .bento{grid-template-columns:1fr}
+  .bc.tall{display:block}
+  .hero-h1{font-size:clamp(3.5rem,13vw,6rem)}
+  .hero-sub-row{grid-template-columns:1fr}
+  .hero-btn-stack{flex-direction:row;flex-wrap:wrap}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+  .ig-grid{grid-template-columns:repeat(2,1fr)}
+  .ft-g{grid-template-columns:1fr}
+  .hero-strip{flex-wrap:wrap;gap:1.5rem}
+}
+@media(max-width:480px){
+  .ft-btm{flex-direction:column;text-align:center}
+  .about-kpis{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="co" id="cO"></div>
+<div class="ci" id="cI"></div>
+
+<!-- LOADER — petal flower -->
+<div id="ld">
+  <div class="ld-flower">
+    <div class="ld-petal"></div>
+    <div class="ld-petal"></div>
+    <div class="ld-petal"></div>
+    <div class="ld-petal"></div>
+    <div class="ld-center"></div>
+  </div>
+  <div class="ld-logo-text">Nail bar Bibi</div>
+  <div class="ld-sub">Нокти с душа · Централна София</div>
+  <div class="ld-bar-w"><div class="ld-bar"></div></div>
+</div>
+
+<a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="fab-book" id="fabB">Запази час</a>
+<a href="tel:+359889188570" class="fab-call" id="fabC" title="Nail bar Bibi">☎</a>
+
+<div class="mob" id="mobM">
+  <button class="mob-x" onclick="closeMob()">✕</button>
+  <a href="#about"     onclick="closeMob()" style="animation-delay:.06s">За нас</a>
+  <a href="#mani"      onclick="closeMob()" style="animation-delay:.12s">Маникюр</a>
+  <a href="#pedi"      onclick="closeMob()" style="animation-delay:.18s">Педикюр</a>
+  <a href="#gallery"   onclick="closeMob()" style="animation-delay:.24s">Галерия</a>
+  <a href="#prices"    onclick="closeMob()" style="animation-delay:.30s">Цени</a>
+  <a href="#reviews"   onclick="closeMob()" style="animation-delay:.36s">Отзиви</a>
+  <a href="#studio24"  onclick="closeMob()" style="animation-delay:.42s">Записване</a>
+  <a href="#contact"   onclick="closeMob()" style="animation-delay:.48s">Контакти</a>
+</div>
+
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Nail bar Bibi<span class="nav-logo-sub">Нокти с душа · Централна София</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">За нас</a></li>
+    <li><a href="#mani">Маникюр</a></li>
+    <li><a href="#pedi">Педикюр</a></li>
+    <li><a href="#gallery">Галерия</a></li>
+    <li><a href="#prices">Цени</a></li>
+    <li><a href="#reviews">Отзиви</a></li>
+    <li><a href="#contact">Контакти</a></li>
+    <li><a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="nav-s24">Запази час</a></li>
+  </ul>
+  <div class="hbg" onclick="openMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-arc"></div>
+  <div class="hero-body">
+    <div class="hero-eyebrow">ул. Любен Каравелов 38 · Централна София · 4.7★ Google</div>
+    <h1 class="hero-h1">
+      Нокти<br>
+      <span class="candy">с</span> <span class="italic">душа.</span>
+    </h1>
+    <div class="hero-sub-row">
+      <p class="hero-desc">Nail bar Bibi е новият ви любим салон в центъра на София. Специалисти с 15+ години опит, богата палитра от цветове и ефекти, и всяка идея — реалност.</p>
+      <div class="hero-btn-stack">
+        <a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="btn-candy">Запази час</a>
+        <a href="#mani" class="btn-outline-candy">Разгледай услугите</a>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div class="hs-item"><div class="hs-n">15+</div><div class="hs-l">Години опит</div></div>
+      <div class="hs-item"><div class="hs-n">4.7★</div><div class="hs-l">Google рейтинг</div></div>
+      <div class="hs-item"><div class="hs-n">98</div><div class="hs-l">Отзива</div></div>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="hb-top">⭐⭐⭐⭐⭐</div>
+    <div class="hb-score">4.7</div>
+    <div class="hb-count">98 Google отзива</div>
+    <div class="hb-src">Nail bar Bibi · Sofia</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="tk-t">
+    <span>Маникюр</span><span class="tk-d"> ✦ </span>
+    <span>Педикюр</span><span class="tk-d"> ✦ </span>
+    <span>Гел лак</span><span class="tk-d"> ✦ </span>
+    <span>Изграждане</span><span class="tk-d"> ✦ </span>
+    <span>Nail bar Bibi</span><span class="tk-d"> ✦ </span>
+    <span>Декорации</span><span class="tk-d"> ✦ </span>
+    <span>Studio24</span><span class="tk-d"> ✦ </span>
+    <span>Централна София</span><span class="tk-d"> ✦ </span>
+    <span>Маникюр</span><span class="tk-d"> ✦ </span>
+    <span>Педикюр</span><span class="tk-d"> ✦ </span>
+    <span>Гел лак</span><span class="tk-d"> ✦ </span>
+    <span>Изграждане</span><span class="tk-d"> ✦ </span>
+    <span>Nail bar Bibi</span><span class="tk-d"> ✦ </span>
+    <span>Декорации</span><span class="tk-d"> ✦ </span>
+    <span>Studio24</span><span class="tk-d"> ✦ </span>
+    <span>Централна София</span><span class="tk-d"> ✦ </span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-strip">
+    <div class="about-img-panel rvl">
+      <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=900&q=88&auto=format&fit=crop" alt="Nail bar Bibi интериор" loading="lazy" referrerpolicy="no-referrer">
+      <div class="about-img-ov"></div>
+      <div class="about-float">
+        <div class="af-icon">💅</div>
+        <p class="af-text">„Нокти, издържали 6 седмици!"</p>
+        <div class="af-note">Реален отзив от клиентка</div>
+      </div>
+    </div>
+    <div class="about-panel">
+      <span class="lbl rv">За Nail bar Bibi</span>
+      <h2 class="sh rv d1">Нокти с<br><em>душа и страст</em></h2>
+      <div class="rule rv d2"></div>
+      <p class="about-body rv d2">Добре дошли в новоткрития ни салон на ул. Любен Каравелов 38. Тук ще ви обслужат специалисти с над 15 години опит в маникюра и педикюра — момичета с усмивка, страст и невероятно внимание към детайла.</p>
+      <p class="about-body rv d3">Богата палитра от цветове, безброй ефекти и всяко ваше желание относно декорации — превърнато в реалност. Хигиена, качество и атмосфера, за която клиентките се връщат отново и отново.</p>
+      <div class="about-kpis rv d3">
+        <div class="ak"><div class="ak-n">15+</div><div class="ak-l">Години опит</div></div>
+        <div class="ak"><div class="ak-n">4.7★</div><div class="ak-l">Google</div></div>
+        <div class="ak"><div class="ak-n">98</div><div class="ak-l">Отзива</div></div>
+      </div>
+      <div class="rv d4">
+        <div class="team-note">⭐ Александрина (Алекс) &amp; Екипът</div>
+      </div>
+      <a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="btn-candy rv d4" style="display:inline-block;width:fit-content;margin-top:1.5rem">Запишете се онлайн</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MANICURE ══ -->
+<section id="mani">
+  <div class="bento-top">
+    <div>
+      <span class="lbl rv">Маникюр услуги</span>
+      <h2 class="sh rv d1">Всяка идея —<br><em>реалност</em></h2>
+      <div class="rule rv d2"></div>
+    </div>
+    <p class="bento-intro rv d2">От класически гел лак до сложни изграждания и декорации — изпълнени с прецизност, топли материали и обич от нашия екип.</p>
+  </div>
+  <div class="bento">
+    <div class="bc tall rv hv">
+      <div class="bc-vis"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=88&auto=format&fit=crop" alt="Маникюр" loading="lazy" referrerpolicy="no-referrer"></div>
+      <div class="bc-num">01</div>
+      <div class="bc-name">Маникюр с гел лак</div>
+      <p class="bc-desc">Обработка, оформяне и гел лак с трайност до 4–6 седмици. Огромен избор от цветове и ефекти.</p>
+      <div class="bc-footer"><div class="bc-price">45 лв</div><div class="bc-time">60 мин</div></div>
+    </div>
+    <div class="bc rv d1 hv">
+      <div class="bc-num">02</div>
+      <div class="bc-icon">💪</div>
+      <div class="bc-name">Маникюр с укрепване</div>
+      <p class="bc-desc">Гел лак плюс укрепваща база за допълнителна трайност и здравина.</p>
+      <div class="bc-footer"><div class="bc-price">от 55 лв</div><div class="bc-time">90–120 мин</div></div>
+    </div>
+    <div class="bc rv d2 hv">
+      <div class="bc-num">03</div>
+      <div class="bc-icon">✨</div>
+      <div class="bc-name">Junior Masters</div>
+      <p class="bc-desc">Същото качество на по-достъпна цена при нашите начинаещи майстори.</p>
+      <div class="bc-footer"><div class="bc-price">от 35 лв</div><div class="bc-time">60–120 мин</div></div>
+    </div>
+    <div class="bc rv d1 hv">
+      <div class="bc-num">04</div>
+      <div class="bc-icon">💎</div>
+      <div class="bc-name">Изграждане с гел</div>
+      <p class="bc-desc">Пълен сет изграждане за дълги, здрави и красиви нокти с форма по ваш избор.</p>
+      <div class="bc-footer"><div class="bc-price">110 лв</div><div class="bc-time">150 мин</div></div>
+    </div>
+    <div class="bc rv d2 hv">
+      <div class="bc-num">05</div>
+      <div class="bc-icon">🌟</div>
+      <div class="bc-name">French + Glitter — 5 форми</div>
+      <p class="bc-desc">Вграден французски маникюр с глитер в 5 различни форми — уникален луксозен сет.</p>
+      <div class="bc-footer"><div class="bc-price">180 лв</div><div class="bc-time">240 мин</div></div>
+    </div>
+    <div class="bc rv d3 hv">
+      <div class="bc-num">06</div>
+      <div class="bc-icon">🔄</div>
+      <div class="bc-name">Поддръжка</div>
+      <p class="bc-desc">Корекция на израснало изграждане — попълване и освежаване.</p>
+      <div class="bc-footer"><div class="bc-price">80 лв</div><div class="bc-time">120 мин</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PEDICURE ══ -->
+<section id="pedi">
+  <div class="pedi-wrap">
+    <div class="pedi-vis rvl">
+      <img src="https://images.unsplash.com/photo-1604655852985-a1c83c1c4b1a?w=900&q=88&auto=format&fit=crop" alt="Педикюр Nail bar Bibi" loading="lazy" referrerpolicy="no-referrer">
+      <div class="pedi-vis-ov"></div>
+      <div class="pedi-wm">Bibi</div>
+    </div>
+    <div class="pedi-panel">
+      <span class="lbl rv">Педикюр услуги</span>
+      <h2 class="sh rv d1">Грижа<br><em>за крака</em></h2>
+      <div class="rule rv d2"></div>
+      <p class="bp rv d2" style="max-width:420px">Педикюрът при нас е истинска процедура за грижа — не просто бърза боя. Обработка, красота и резултат, за който ще сте доволни.</p>
+      <div class="pedi-list rv d3">
+        <div class="pi hv"><div class="pi-name">Педикюр с гел лак без обработка на пети<small>Оформяне, кутикули и гел покритие</small></div><div class="pi-price">40 лв</div></div>
+        <div class="pi hv"><div class="pi-name">Педикюр<small>Пълна обработка с лак по избор</small></div><div class="pi-price">от 50 лв</div></div>
+        <div class="pi hv"><div class="pi-name">Педикюр с гел лак — цялостен<small>Включва обработка на пети</small></div><div class="pi-price">от 60 лв</div></div>
+        <div class="pi hv"><div class="pi-name">Сваляне на гел лак<small>Безопасно и нежно</small></div><div class="pi-price">15 лв</div></div>
+        <div class="pi hv"><div class="pi-name">Маникюр без лак<small>Класическо почистване</small></div><div class="pi-price">25 лв</div></div>
+      </div>
+      <a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="btn-candy rv d4" style="display:inline-block;width:fit-content">Запази час за педикюр</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery">
+  <div class="gal-hdr">
+    <div>
+      <span class="lbl rv">Нашите работи</span>
+      <h2 class="sh rv d1">Красота<br><em>от нашите ръце</em></h2>
+    </div>
+    <a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="btn-candy rv" style="align-self:flex-end">Запази час</a>
+  </div>
+  <div class="gal-grid rv">
+    <div class="gc g0"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=88&auto=format&fit=crop" alt="Маникюр" loading="lazy" referrerpolicy="no-referrer"><div class="gc-ov"><span class="gc-tag">Гел маникюр</span></div></div>
+    <div class="gc"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&q=85&auto=format&fit=crop" alt="Нокти" loading="lazy" referrerpolicy="no-referrer"><div class="gc-ov"><span class="gc-tag">Декорации</span></div></div>
+    <div class="gc"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=85&auto=format&fit=crop" alt="Красота" loading="lazy" referrerpolicy="no-referrer"><div class="gc-ov"><span class="gc-tag">Изграждане</span></div></div>
+    <div class="gc g3"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=900&q=85&auto=format&fit=crop" alt="Педикюр" loading="lazy" referrerpolicy="no-referrer"><div class="gc-ov"><span class="gc-tag">Педикюр</span></div></div>
+  </div>
+</section>
+
+<!-- ══ PRICES ══ -->
+<section id="prices">
+  <div class="prices-l">
+    <span class="lbl rv" style="color:rgba(212,168,120,.5)">Ценоразпис</span>
+    <h2 class="sh sh-lt rv d1">Честни<br><em>цени</em></h2>
+    <div class="rule rv d2" style="background:linear-gradient(90deg,rgba(212,168,120,.55),transparent)"></div>
+    <div class="promo-box rv d2">
+      <h4>Пакет „Ръце + Крака"</h4>
+      <p>Маникюр с гел лак + педикюр с гел лак — пълна грижа за ноктите в едно посещение.</p>
+      <p class="promo-price">от 95 лв</p>
+      <a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="btn-candy" style="display:inline-block;font-size:.56rem;padding:.78rem 1.7rem;border-radius:20px">Резервирай чрез Studio24</a>
+    </div>
+    <p class="p-note rv d3">* Цените са в лева (лв). Финалната цена зависи от сложността. Онлайн резервация чрез Studio24.</p>
+  </div>
+  <div class="prices-r">
+    <div class="pg rv">
+      <div class="pg-h">Маникюр</div>
+      <div class="pr"><div class="pn">Маникюр без лак</div><div class="prc">25 лв</div></div>
+      <div class="pr"><div class="pn">Гел маникюр</div><div class="prc">45 лв</div></div>
+      <div class="pr"><div class="pn">Гел маникюр с укрепване</div><div class="prc">от 55 лв</div></div>
+      <div class="pr"><div class="pn">Гел маникюр / Junior Masters</div><div class="prc">от 35 лв</div></div>
+      <div class="pr"><div class="pn">Сваляне на гел лак</div><div class="prc">15 лв</div></div>
+    </div>
+    <div class="pg rv">
+      <div class="pg-h">Изграждане</div>
+      <div class="pr"><div class="pn">Изграждане с гел — пълен сет</div><div class="prc">110 лв</div></div>
+      <div class="pr"><div class="pn">Поддръжка на изграждане</div><div class="prc">80 лв</div></div>
+      <div class="pr"><div class="pn">Единичен нокът</div><div class="prc">10 лв</div></div>
+      <div class="pr"><div class="pn">French + Glitter 5 форми</div><div class="prc">180 лв</div></div>
+    </div>
+    <div class="pg rv">
+      <div class="pg-h">Педикюр</div>
+      <div class="pr"><div class="pn">Педикюр без обработка на пети</div><div class="prc">40 лв</div></div>
+      <div class="pr"><div class="pn">Педикюр пълен</div><div class="prc">от 50 лв</div></div>
+    </div>
+    <a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="s24-big rv">
+      📅 Запишете се онлайн чрез Studio24
+    </a>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section id="reviews">
+  <div class="rev-hdr">
+    <span class="lbl rv" style="justify-content:center">Отзиви от клиенти</span>
+    <h2 class="sh rv d1" style="text-align:center">Те говорят<br><em>за нас</em></h2>
+    <div class="rule c rv d2"></div>
+  </div>
+  <div class="rev-reel rv">
+    <div class="rev-track">
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Най-страхотния маникюр, на който съм bila! Чисто и приятно, момичето е изключително мило и талантливо. Имат много цветове и ефекти и са много идейни."</p><div class="rc-auth"><strong>Клиентка на Bibi</strong><span class="rc-tag">Google отзив · 5 звезди</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Изключително съм доволна от Александрина (Алекс). Тя е изключителен специалист — качеството е отлично, атмосферата е страхотна, всяко мое желание за декорации се превърна в реалност!"</p><div class="rc-auth"><strong>Редовна клиентка</strong><span class="rc-tag">Google отзив · 5 звезди</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„UPDATE: Цепих дърва 3 часа, работих с жици и шкурки — маникюрът не мръдна! 6 седмици по-късно само израства. Така че, да си знаете!"</p><div class="rc-auth"><strong>Феновете на Bibi</strong><span class="rc-tag">Google отзив · 5 звезди</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Един от най-добрите салони за красота в столицата! Момичетата са любезни, добри специалисти и ангажирани с хубавото преживяване на клиентите."</p><div class="rc-auth"><strong>Клиентка на Bibi</strong><span class="rc-tag">Google отзив · 5 звезди</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Много бърза и качествена работа. Много съм доволна! Ще се върна определено."</p><div class="rc-auth"><strong>Клиентка</strong><span class="rc-tag">Studio24 отзив</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Ходя редовно при Алекс въпреки препълнения й график. Заслужава си да се оставиш в нейни ръце — резултатът е безупречен всеки път без изключение!"</p><div class="rc-auth"><strong>Редовна клиентка</strong><span class="rc-tag">Google отзив</span></div></div>
+      <!-- duplicates -->
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Най-страхотния маникюр, на който съм bila! Чисто и приятно, момичето е изключително мило и талантливо. Имат много цветове и ефекти и са много идейни."</p><div class="rc-auth"><strong>Клиентка на Bibi</strong><span class="rc-tag">Google отзив · 5 звезди</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Изключително съм доволна от Александрина (Алекс). Тя е изключителен специалист — качеството е отлично, атмосферата е страхотна, всяко мое желание за декорации се превърна в реалност!"</p><div class="rc-auth"><strong>Редовна клиентка</strong><span class="rc-tag">Google отзив · 5 звезди</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„UPDATE: Цепих дърва 3 часа, работих с жици и шкурки — маникюрът не мръдна! 6 седмици по-късно само израства. Така че, да си знаете!"</p><div class="rc-auth"><strong>Феновете на Bibi</strong><span class="rc-tag">Google отзив · 5 звезди</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Един от най-добрите салони за красота в столицата! Момичетата са любезни, добри специалисти и ангажирани с хубавото преживяване на клиентите."</p><div class="rc-auth"><strong>Клиентка на Bibi</strong><span class="rc-tag">Google отзив · 5 звезди</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Много бърза и качествена работа. Много съм доволна! Ще се върна определено."</p><div class="rc-auth"><strong>Клиентка</strong><span class="rc-tag">Studio24 отзив</span></div></div>
+      <div class="rc hv"><div class="rc-q">"</div><div class="rc-stars">⭐⭐⭐⭐⭐</div><p class="rc-text">„Ходя редовно при Алекс въпреки препълнения й график. Заслужава си да се оставиш в нейни ръце — резултатът е безупречен всеки път без изключение!"</p><div class="rc-auth"><strong>Редовна клиентка</strong><span class="rc-tag">Google отзив</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOCIAL ══ -->
+<section id="social">
+  <span class="lbl rv" style="justify-content:center">Следвайте ни</span>
+  <h2 class="sh rv d1" style="text-align:center;margin-bottom:.3rem">Нокти всеки<br><em>ден</em></h2>
+  <div class="ig-hdl rv d2"><span class="ig-at">@</span>nail_bar_bibi</div>
+  <div class="ig-grid rv">
+    <div class="ig-c hv"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=85&auto=format&fit=crop" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="ig-ov">♡</div></div>
+    <div class="ig-c hv"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=85&auto=format&fit=crop" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="ig-ov">♡</div></div>
+    <div class="ig-c hv"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&q=85&auto=format&fit=crop" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="ig-ov">♡</div></div>
+    <div class="ig-c hv"><img src="https://images.unsplash.com/photo-1604655852985-a1c83c1c4b1a?w=400&q=85&auto=format&fit=crop" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="ig-ov">♡</div></div>
+    <div class="ig-c hv"><img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?w=400&q=85&auto=format&fit=crop" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="ig-ov">♡</div></div>
+    <div class="ig-c hv"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=85&auto=format&fit=crop" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="ig-ov">♡</div></div>
+  </div>
+  <div style="text-align:center;margin-top:3rem" class="rv">
+    <a href="https://www.instagram.com/nail_bar_bibi/" target="_blank" rel="noopener" class="btn-candy" style="display:inline-block;border-radius:30px">Последвайте @nail_bar_bibi</a>
+  </div>
+</section>
+
+<!-- ══ STUDIO24 BOOKING ══ -->
+<section id="studio24">
+  <div class="s24-content">
+    <div class="s24-badge rv">Онлайн резервации 24/7 чрез Studio24</div>
+    <h2 class="s24-h rv d1">Запишете се<br>лесно онлайн</h2>
+    <p class="s24-sub rv d2">Резервирайте своя час при Nail bar Bibi директно в Studio24 — изберете услуга, майстор и удобно за вас времe. Бързо, лесно, без телефонни обаждания.</p>
+    <a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener" class="s24-main-btn rv d3">
+      📅 Запиши час в Studio24
+    </a>
+    <p class="s24-note rv d4">или се обадете на 088 918 8570</p>
+  </div>
+</section>
+
+<!-- ══ CONTACT + MAP ══ -->
+<section id="contact">
+  <div class="c-aside">
+    <span class="lbl rv">Намерете ни</span>
+    <h2 class="sh rv d1">Nail bar<br><em>Bibi</em></h2>
+    <div class="rule rv d2"></div>
+    <div class="c-items">
+      <div class="c-row rv d2"><div class="c-ico">📍</div><div class="c-txt"><strong>Адрес</strong><span>ул. Любен Каравелов 38 Партер, 1000 Sofia</span></div></div>
+      <div class="c-row rv d3"><div class="c-ico">📞</div><div class="c-txt"><strong>Телефон</strong><a href="tel:+359889188570">088 918 8570</a></div></div>
+      <div class="c-row rv d3"><div class="c-ico">📅</div><div class="c-txt"><strong>Studio24</strong><a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener">studio24.bg/bibi-nail-bar-s910</a></div></div>
+      <div class="c-row rv d3"><div class="c-ico">📸</div><div class="c-txt"><strong>Instagram</strong><a href="https://www.instagram.com/nail_bar_bibi/" target="_blank" rel="noopener">@nail_bar_bibi</a></div></div>
+    </div>
+    <div class="hrs rv d3">
+      <div class="hrs-l">Работно время</div>
+      <div class="h-r"><span class="h-ll">Понеделник – Петък</span><span>09:00 – 19:00</span></div>
+      <div class="h-r"><span class="h-ll">Събота</span><span>09:00 – 18:00</span></div>
+      <div class="h-r"><span class="h-ll">Неделя</span><span>По договаряне</span></div>
+    </div>
+  </div>
+  <div class="c-map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2932.62!2d23.3308!3d42.6983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40aa86572c6ee48d%3A0xa346f6fc37e8c6f3!2z0YPQuy4g0JvRjtCx0LXQvSDQmtCw0YDQsNCy0LXQu9C-0LIgMzgsIFNvZmlh!5e0!3m2!1sbg!2sbg!4v1700000008" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Nail bar Bibi — ул. Любен Каравелов 38"></iframe>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="ft-g">
+    <div>
+      <div class="ft-logo">Nail bar Bibi<span class="ft-logo-s">Нокти с душа · Централна София</span></div>
+      <p class="ft-slogan">„Животът е красив с добри нокти."</p>
+      <div class="ft-soc">
+        <a href="https://www.instagram.com/nail_bar_bibi/" target="_blank" rel="noopener">IG</a>
+        <a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener">S24</a>
+        <a href="#">FB</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-h">Услуги</div>
+      <ul>
+        <li><a href="#mani">Гел маникюр</a></li>
+        <li><a href="#mani">Маникюр с укрепване</a></li>
+        <li><a href="#mani">Изграждане с гел</a></li>
+        <li><a href="#mani">French + Glitter</a></li>
+        <li><a href="#pedi">Педикюр</a></li>
+        <li><a href="#mani">Декорации</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-h">Салонът</div>
+      <ul>
+        <li><a href="#about">За нас</a></li>
+        <li><a href="#gallery">Галерия</a></li>
+        <li><a href="#reviews">Отзиви</a></li>
+        <li><a href="#prices">Ценоразпис</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-h">Контакти</div>
+      <ul>
+        <li><a href="https://studio24.bg/bibi-nail-bar-s910" target="_blank" rel="noopener">Запази час — Studio24</a></li>
+        <li><a href="tel:+359889188570">088 918 8570</a></li>
+        <li><a href="#contact">ул. Любен Каравелов 38</a></li>
+        <li><a href="#contact">1000 Централна Sofia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <p>&copy; 2025 Nail bar Bibi. Всички права запазени. Централна София, България.</p>
+    <div class="ft-links"><a href="#">Поверителност</a><a href="#">Условия</a></div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('ld').classList.add('out');document.getElementById('hero').classList.add('loaded');},2400);});
+const cO=document.getElementById('cO'),cI=document.getElementById('cI');
+let mx=0,my=0,rx=0,ry=0;
+if(!window.matchMedia('(pointer:coarse)').matches){window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});(function a(){cI.style.left=mx+'px';cI.style.top=my+'px';rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cO.style.left=rx+'px';cO.style.top=ry+'px';requestAnimationFrame(a);})();}
+const nav=document.getElementById('nav'),fabB=document.getElementById('fabB'),fabC=document.getElementById('fabC');
+window.addEventListener('scroll',()=>{nav.classList.toggle('sc',window.scrollY>80);const s=window.scrollY>500;fabB.classList.toggle('on',s);fabC.classList.toggle('on',s);});
+function openMob(){document.getElementById('mobM').classList.add('on');}
+function closeMob(){document.getElementById('mobM').classList.remove('on');}
+const rvEls=document.querySelectorAll('.rv,.rvl,.rvr');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);}});},{threshold:.07,rootMargin:'0px 0px -25px 0px'});
+rvEls.forEach(el=>obs.observe(el));
+window.addEventListener('scroll',()=>{const bg=document.querySelector('.hero-bg');if(!bg)return;if(window.scrollY<window.innerHeight)bg.style.transform=`scale(1) translateY(${window.scrollY*.22}px)`;});
+const IDS=['photo-1604654894610-df63bc536371','photo-1519014816548-bf5fe059798b','photo-1560066984-138dadb4c035','photo-1604655852985-a1c83c1c4b1a','photo-1515688594390-b649af70d282','photo-1522337360788-8b13dee7a37e'];
+const GRADS=['linear-gradient(135deg,#FFF0EE,#F0CECE)','linear-gradient(135deg,#FFF5F5,#D4A878)','linear-gradient(135deg,#FAE8E4,#F0CECE)'];
+let gi=0;
+document.querySelectorAll('img[src*="unsplash"]').forEach(img=>{let a=0;const n=()=>{if(a<IDS.length){const id=IDS[a++%IDS.length];const w=(img.src.match(/w=(\d+)/)||[,'500'])[1];img.src=`https://images.unsplash.com/${id}?w=${w}&q=85&auto=format&fit=crop`;img.onerror=n;}else{const d=document.createElement('div');d.style.cssText=`width:100%;height:100%;min-height:200px;background:${GRADS[gi++%GRADS.length]};display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(224,120,120,0.5);`;d.textContent='✦';img.replaceWith(d);}};img.addEventListener('error',n);});
+</script>
+</body>
+</html>
